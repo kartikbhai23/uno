@@ -22,6 +22,7 @@ const CHECKS = [
 	require('./public-api-docs'),
 	require('./forbidden-files'),
 	require('./target-branch'),
+	require('./author-cap'),
 	require('./mergeable'),
 	require('./ci'),
 ];
