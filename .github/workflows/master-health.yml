@@ -181,7 +181,7 @@ jobs:
       - name: Investigate and fix
         id: agent
         continue-on-error: true
-        uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
         env:
           BASH_DEFAULT_TIMEOUT_MS: '1800000'
           BASH_MAX_TIMEOUT_MS: '2400000'
