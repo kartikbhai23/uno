@@ -694,7 +694,7 @@ namespace Uno.UI.Runtime {
 			// We only allow wheel events with ctrl key pressed to allow zooming in/out when BrowserInputHelper.isBrowserZoomEnabled is true.
 			const isZooming = BrowserInputHelper.isBrowserZoomEnabled && evt instanceof WheelEvent && evt.ctrlKey;
 			if (result == HtmlEventDispatchResult.PreventDefault ||
-				!isZooming) {
+				(!(evt instanceof WheelEvent) && !isZooming)) {
 				evt.preventDefault();
 			}
 		}
