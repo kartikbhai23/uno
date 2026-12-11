@@ -212,9 +212,26 @@ partial class InputManager
 		// A focused text element is not a UIElement; like WinUI's walk through non-public parents, its key
 		// events bubble from the control whose inline tree holds it.
 		private UIElement GetKeyRoutedSource(object focusedElement)
-			=> focusedElement as UIElement
-				?? (focusedElement as TextElement)?.GetContainingFrameworkElement()
-				?? _inputManager.ContentRoot.VisualTree.RootElement;
+		{
+			var source = focusedElement as UIElement
+				?? (focusedElement as TextElement)?.GetContainingFrameworkElement();
+
+			if (source is null)
+			{
+				var visualTree = _inputManager.ContentRoot.VisualTree;
+				var publicRoot = visualTree.PublicRootVisual;
+				if (publicRoot is Microsoft.UI.Xaml.WindowChrome windowChrome && windowChrome.Content is UIElement chromeContent)
+				{
+					source = chromeContent;
+				}
+				else
+				{
+					source = publicRoot ?? visualTree.RootElement;
+				}
+			}
+
+			return source;
+		}
 
 		/// <summary>
 		/// Entry point for <see cref="InputInjector.InjectKeyboardInput"/>, joining the pipeline at
